@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="format-detection" content="telephone=no">
+  <title>恋愛タイプ診断 | あなたの恋愛偏差値は？</title>
+  <meta name="description" content="30問の質問であなたの恋愛タイプと恋愛偏差値が分かる無料診断。所要時間は約3分。">
+
+  <!-- OGP -->
+  <meta property="og:title" content="恋愛タイプ診断 | あなたの恋愛偏差値は？">
+  <meta property="og:description" content="30問の質問であなたの恋愛タイプと恋愛偏差値が分かる無料診断">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="ogp-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+    window.trackEvent = function(name, params){
+      try { gtag('event', name, params || {}); } catch(e) {}
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ========== 画面1: トップ ========== -->
+  <section id="screen-top" class="screen screen-top active">
+    <div class="top-bg">
+      <div class="floating-heart" style="--d:0s;--x:10%">♥</div>
+      <div class="floating-heart" style="--d:1.5s;--x:80%">♡</div>
+      <div class="floating-heart" style="--d:3s;--x:30%">♥</div>
+      <div class="floating-heart" style="--d:4.5s;--x:65%">♡</div>
+      <div class="floating-heart" style="--d:2s;--x:50%">♥</div>
+    </div>
+
+    <div class="top-inner">
+      <div class="top-badge">
+        <span class="dot"></span> 完全無料 / 約3分
+      </div>
+
+      <h1 class="top-title">
+        <span class="top-title-small">あなたの恋愛偏差値は？</span>
+        <span class="top-title-main">恋愛タイプ<br>診断</span>
+      </h1>
+
+      <p class="top-lead">
+        30問の質問に答えるだけで、<br>
+        あなたの<strong>恋愛タイプ</strong>と<br>
+        <strong>恋愛偏差値</strong>がわかります。
+      </p>
+
+      <button class="cta-button" id="btn-start">
+        <span class="cta-label">診断スタート</span>
+      </button>
+
+      <ul class="top-meta">
+        <li>所要時間 約3分</li>
+        <li class="meta-sep"></li>
+        <li>完全無料</li>
+        <li class="meta-sep"></li>
+        <li>全30問</li>
+      </ul>
+
+      <div class="top-features">
+        <div class="feature">
+          <div class="feature-num">01</div>
+          <div class="feature-text">あなたの恋愛タイプを8種類から判定</div>
+        </div>
+        <div class="feature">
+          <div class="feature-num">02</div>
+          <div class="feature-text">数値化された「恋愛偏差値」を表示</div>
+        </div>
+        <div class="feature">
+          <div class="feature-num">03</div>
+          <div class="feature-text">相性の良い相手タイプと改善ポイント</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 画面2: 質問 ========== -->
+  <section id="screen-question" class="screen screen-question">
+    <header class="q-header">
+      <button class="q-back" id="btn-back" aria-label="戻る">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <div class="q-progress-wrap">
+        <div class="q-progress-info">
+          <span class="q-num"><span id="q-current">1</span> / <span id="q-total">30</span></span>
+          <span class="q-category" id="q-category">自己肯定感</span>
+        </div>
+        <div class="q-progress-bar">
+          <div class="q-progress-fill" id="q-progress-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="q-body">
+      <div class="q-text-wrap">
+        <div class="q-quote-mark">Q</div>
+        <h2 class="q-text" id="q-text">質問文がここに表示されます。</h2>
+      </div>
+
+      <div class="q-choices" id="q-choices">
+        <!-- choices injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 画面3: ローディング ========== -->
+  <section id="screen-loading" class="screen screen-loading">
+    <div class="loading-inner">
+      <div class="loading-ring">
+        <div class="ring ring1"></div>
+        <div class="ring ring2"></div>
+        <div class="ring ring3"></div>
+      </div>
+
+      <h2 class="loading-title">診断中<span class="dot-anim">...</span></h2>
+
+      <div class="loading-bar">
+        <div class="loading-bar-fill" id="loading-bar-fill"></div>
+      </div>
+
+      <p class="loading-status" id="loading-status">あなたの回答を分析しています</p>
+    </div>
+  </section>
+
+  <!-- ========== 画面4: 結果 ========== -->
+  <section id="screen-result" class="screen screen-result">
+
+    <div class="result-hero">
+      <div class="result-hero-bg"></div>
+
+      <p class="result-label">あなたの恋愛タイプは</p>
+
+      <h2 class="result-type-name" id="result-type-name">タイプ名</h2>
+
+      <p class="result-catch" id="result-catch">キャッチコピー</p>
+
+      <div class="result-score-wrap">
+        <div class="result-score-label">恋愛偏差値</div>
+        <div class="result-score-value">
+          <span class="result-score-num" id="result-score-num">0</span>
+          <span class="result-score-unit">pt</span>
+        </div>
+        <div class="result-gauge">
+          <div class="result-gauge-track">
+            <div class="result-gauge-fill" id="result-gauge-fill"></div>
+            <div class="result-gauge-marker" id="result-gauge-marker"></div>
+          </div>
+          <div class="result-gauge-scale">
+            <span>0</span><span>25</span><span>50</span><span>75</span><span>100</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-body">
+
+      <article class="result-card">
+        <h3 class="result-card-title">あなたについて</h3>
+        <p class="result-card-text" id="result-description"></p>
+      </article>
+
+      <article class="result-card">
+        <h3 class="result-card-title">恋愛パターン</h3>
+        <p class="result-card-text" id="result-pattern"></p>
+      </article>
+
+      <article class="result-card">
+        <h3 class="result-card-title">あなたの強み</h3>
+        <p class="result-card-text" id="result-strength"></p>
+      </article>
+
+      <article class="result-card result-card-list">
+        <h3 class="result-card-title">改善ポイント</h3>
+        <ol class="result-list" id="result-improvements"></ol>
+      </article>
+
+      <article class="result-card">
+        <h3 class="result-card-title">相性の良い相手</h3>
+        <p class="result-card-text" id="result-partner"></p>
+      </article>
+
+      <article class="result-card result-card-list">
+        <h3 class="result-card-title">明日からのアクション</h3>
+        <ol class="result-list" id="result-actions"></ol>
+      </article>
+
+      <!-- OGP プレビュー -->
+      <div class="result-ogp-wrap">
+        <p class="result-ogp-label">シェア画像プレビュー</p>
+        <canvas id="ogp-canvas" width="1200" height="630"></canvas>
+      </div>
+
+      <!-- シェアボタン -->
+      <div class="result-share">
+        <p class="result-share-label">この結果をシェアする</p>
+        <div class="share-buttons">
+          <button class="share-btn share-x" id="btn-share-x">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <span>Xでシェア</span>
+          </button>
+          <button class="share-btn share-line" id="btn-share-line">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 2C6.48 2 2 5.69 2 10.22c0 4.06 3.55 7.46 8.36 8.1.32.07.76.21.87.49.1.25.07.64.03.9l-.14.84c-.04.25-.2.97.85.53 1.06-.44 5.69-3.35 7.76-5.74 1.43-1.57 2.27-3.16 2.27-5.12C22 5.69 17.52 2 12 2zM8.04 12.66H6.06c-.29 0-.52-.24-.52-.52V8.18c0-.29.24-.52.52-.52.29 0 .52.24.52.52v3.43h1.45c.29 0 .52.24.52.52.01.3-.23.53-.51.53zm2.04-.53c0 .29-.24.52-.52.52-.29 0-.52-.24-.52-.52V8.18c0-.29.24-.52.52-.52.29 0 .52.24.52.52v3.95zm4.74 0c0 .22-.14.42-.36.5-.06.02-.12.03-.17.03-.16 0-.31-.08-.41-.21l-2.03-2.76v2.45c0 .29-.24.52-.52.52-.29 0-.52-.24-.52-.52V8.18c0-.22.14-.42.36-.5.06-.02.12-.03.17-.03.16 0 .31.08.41.21l2.03 2.76V8.18c0-.29.24-.52.52-.52.29 0 .52.24.52.52v3.95zm3.18-2.5c.29 0 .52.24.52.52 0 .29-.24.52-.52.52h-1.45v.93h1.45c.29 0 .52.24.52.52 0 .29-.24.52-.52.52h-1.97c-.29 0-.52-.24-.52-.52V8.18c0-.29.24-.52.52-.52h1.97c.29 0 .52.24.52.52 0 .29-.24.52-.52.52h-1.45v.93h1.45z"/></svg>
+            <span>LINEでシェア</span>
+          </button>
+        </div>
+
+        <a class="line-official" href="https://lin.ee/your-line-id" target="_blank" rel="noopener" id="btn-line-official">
+          <span class="line-official-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2C6.48 2 2 5.69 2 10.22c0 4.06 3.55 7.46 8.36 8.1.32.07.76.21.87.49.1.25.07.64.03.9l-.14.84c-.04.25-.2.97.85.53 1.06-.44 5.69-3.35 7.76-5.74 1.43-1.57 2.27-3.16 2.27-5.12C22 5.69 17.52 2 12 2z"/></svg>
+          </span>
+          <span class="line-official-text">
+            <span class="line-official-title">LINE公式アカウント</span>
+            <span class="line-official-sub">恋愛コラム・限定診断を配信中</span>
+          </span>
+          <span class="line-official-arrow">›</span>
+        </a>
+      </div>
+
+      <button class="retry-button" id="btn-retry">
+        <span>↻</span> もう一度診断する
+      </button>
+
+      <footer class="result-footer">
+        <small>© 恋愛タイプ診断</small>
+      </footer>
+
+    </div>
+  </section>
+
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/ogp.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
